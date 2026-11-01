@@ -1,0 +1,270 @@
+:root {
+  color-scheme: light;
+  font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  background: #f5f7f3;
+  color: #17241f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 360px;
+  min-height: 180px;
+  margin: 0;
+  background: #f5f7f3;
+}
+
+main {
+  padding: 18px 18px 14px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #d8dfd9;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #527564;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.brand-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 5px;
+}
+
+.brand-mark {
+  display: block;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+}
+
+h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.count {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #dce8df;
+  color: #275b42;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.status {
+  margin: 14px 0 10px;
+  color: #52615a;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.tree-view {
+  display: flex;
+  gap: 1px;
+  margin: 0 0 8px;
+  border: 1px solid #c8d4cb;
+  background: #dfe5df;
+}
+
+.tree-view-button {
+  min-height: 30px;
+  flex: 1;
+  border: 0;
+  background: #f5f7f3;
+  color: #52615a;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.tree-view-button[aria-pressed="true"] {
+  background: #275b42;
+  color: #fff;
+}
+
+.tree-view-button:focus-visible {
+  outline: 2px solid #28714d;
+  outline-offset: -2px;
+}
+
+.companies {
+  display: grid;
+  gap: 2px;
+  max-height: 420px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.company-node {
+  min-width: 0;
+  border-bottom: 1px solid #dfe5df;
+}
+
+.company-entry {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 2px;
+  color: #17241f;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.4;
+  list-style: none;
+}
+
+.company-entry::-webkit-details-marker {
+  display: none;
+}
+
+.company-entry::before {
+  width: 14px;
+  flex: 0 0 14px;
+  color: #527564;
+  content: "+";
+  font-size: 16px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.company-group[open] > .company-entry::before {
+  content: "-";
+}
+
+.company-name {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.company-identity {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 9px;
+}
+
+.company-logo-slot {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  place-items: center;
+}
+
+.company-logo {
+  display: block;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #d8dfd9;
+  border-radius: 4px;
+  background: #fff;
+  object-fit: contain;
+}
+
+.company-entry:hover .company-name,
+.company-entry:focus-visible .company-name {
+  color: #28714d;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.company-job-list {
+  display: grid;
+  gap: 2px;
+  margin: 0 0 10px 26px;
+  padding: 0 0 0 12px;
+  border-left: 1px solid #c8d4cb;
+  color: #527564;
+  list-style: none;
+}
+
+.company-job-list a {
+  display: block;
+  padding: 5px 0;
+  color: #17241f;
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.company-job-list a:hover,
+.company-job-list a:focus-visible {
+  color: #28714d;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.company-job-count {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #dce8df;
+  color: #275b42;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.source {
+  display: grid;
+  gap: 3px;
+  padding-top: 10px;
+  border-top: 1px solid #d8dfd9;
+  color: #758079;
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.source:empty {
+  display: none;
+}
+
+.options-button {
+  margin-top: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #28714d;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.options-button:focus-visible {
+  outline: 2px solid #28714d;
+  outline-offset: 3px;
+}

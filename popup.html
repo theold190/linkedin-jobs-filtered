@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LinkedIn Job List</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header class="topbar">
+        <div>
+          <div class="brand-line">
+            <img class="brand-mark" src="logo.svg" alt="">
+            <p class="eyebrow">LINKEDIN JOBS</p>
+          </div>
+          <h1>Saved from this page</h1>
+        </div>
+        <span id="count" class="count" aria-label="Number of companies">0</span>
+      </header>
+      <p id="status" class="status" role="status">Reading the current tab...</p>
+      <div class="tree-view" role="group" aria-label="Tree display">
+        <button id="expand-all" class="tree-view-button" type="button" aria-pressed="false">All jobs</button>
+        <button id="collapse-all" class="tree-view-button" type="button" aria-pressed="true">Companies only</button>
+      </div>
+      <ul id="companies" class="companies" aria-label="Companies and their jobs"></ul>
+      <footer id="source" class="source"></footer>
+      <button id="options" class="options-button" type="button">Manage excluded companies</button>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

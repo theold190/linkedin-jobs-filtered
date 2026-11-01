@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-label="L filter mark">
+  <rect width="40" height="40" rx="8" fill="#0a66c2"/>
+  <path d="M6 8h7v19h8v6H6z" fill="#fff"/>
+  <path d="M21 10h14L30 17v9l-5 3V17z" fill="#fff"/>
+</svg>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Excluded companies - LinkedIn Job List</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">LINKEDIN JOBS</p>
+      <h1>Excluded companies</h1>
+      <p class="intro">Hide jobs from companies you don't want to see. Enter one company name per line; matching ignores capitalization and surrounding whitespace.</p>
+      <form id="exclusions-form">
+        <label for="excluded-companies">Company names</label>
+        <textarea id="excluded-companies" rows="8" spellcheck="false"></textarea>
+        <div class="actions">
+          <button type="submit">Save exclusions</button>
+          <button id="reset" class="secondary" type="button">Restore defaults</button>
+        </div>
+      </form>
+      <p id="status" role="status" aria-live="polite"></p>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>
