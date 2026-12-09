@@ -2,7 +2,9 @@
 
 A small Chrome Manifest V3 extension that reads visible job cards from the LinkedIn Jobs page in the active tab and shows an alphabetized company/job tree with each company's logo when available. Expand or collapse a company to show its job titles; each title links to its LinkedIn posting. Rows without an available logo leave the logo slot blank. It observes page updates so listings loaded later by LinkedIn are picked up too. Job listing data stays in the page and popup and is not sent to a server; excluded-company preferences are stored with Chrome sync.
 
-To manage hidden companies, open the extension's **Options** page from its details in `chrome://extensions`, or select **Manage excluded companies** in the popup. Enter one company name per line and save. Matching ignores capitalization and surrounding whitespace; the list is synced through Chrome storage. **Restore defaults** fills in the original exclusions (empty), which you can then save.
+To manage hidden companies and the next-page wait time, open the extension's **Options** page from its details in `chrome://extensions`, or select **Manage excluded companies** in the popup. Enter one company name per line and save. Matching ignores capitalization and surrounding whitespace; these preferences are synced through Chrome storage. The next-page delay is configurable from 0 to 60 seconds (default: 5); 0 disables it. **Restore defaults** resets the excluded list and delay, which you can then save.
+
+On a LinkedIn Jobs page, select **Load more jobs** in the popup to click LinkedIn's visible next-page control, or “See more jobs” when no next-page control is available, and collect subsequent results. It waits for the configured delay before each next-page click and loads up to 20 batches per run; select **Stop loading** to stop sooner. Results are deduplicated and accumulated even if LinkedIn removes earlier cards from the page. LinkedIn may change its controls, so loading can stop when no supported control or new results are detected.
 
 This extension was vibe-coded using GitHub Copilot.
 

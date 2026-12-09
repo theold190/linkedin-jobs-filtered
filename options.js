@@ -1,6 +1,9 @@
 const DEFAULT_EXCLUDED_COMPANIES = [];
+const DEFAULT_NEXT_PAGE_DELAY_SECONDS = 5;
+const MAX_NEXT_PAGE_DELAY_SECONDS = 60;
 const form = document.querySelector("#exclusions-form");
 const companiesInput = document.querySelector("#excluded-companies");
+const nextPageDelayInput = document.querySelector("#next-page-delay");
 const statusElement = document.querySelector("#status");
 const resetButton = document.querySelector("#reset");
 
@@ -24,28 +27,52 @@ const readCompanies = () => {
   });
 };
 
-chrome.storage.sync.get({ excludedCompanies: DEFAULT_EXCLUDED_COMPANIES }, (settings) => {
+chrome.storage.sync.get({
+  excludedCompanies: DEFAULT_EXCLUDED_COMPANIES,
+  nextPageDelaySeconds: DEFAULT_NEXT_PAGE_DELAY_SECONDS
+}, (settings) => {
   if (chrome.runtime.lastError) {
-    statusElement.textContent = "Could not load saved exclusions.";
+    statusElement.textContent = "Could not load saved options.";
     return;
   }
   setCompanies(settings.excludedCompanies);
+  const storedDelay = settings.nextPageDelaySeconds;
+  const delaySeconds = Number.isInteger(storedDelay) &&
+    storedDelay >= 0 &&
+    storedDelay <= MAX_NEXT_PAGE_DELAY_SECONDS
+    ? storedDelay
+    : DEFAULT_NEXT_PAGE_DELAY_SECONDS;
+  nextPageDelayInput.value = String(delaySeconds);
 });
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
+  const delayText = nextPageDelayInput.value.trim();
+  const nextPageDelaySeconds = Number(delayText);
+  if (
+    !delayText ||
+    !Number.isInteger(nextPageDelaySeconds) ||
+    nextPageDelaySeconds < 0 ||
+    nextPageDelaySeconds > MAX_NEXT_PAGE_DELAY_SECONDS
+  ) {
+    statusElement.textContent = `Wait time must be a whole number from 0 to ${MAX_NEXT_PAGE_DELAY_SECONDS} seconds.`;
+    nextPageDelayInput.focus();
+    return;
+  }
+
   const excludedCompanies = readCompanies();
-  chrome.storage.sync.set({ excludedCompanies }, () => {
+  chrome.storage.sync.set({ excludedCompanies, nextPageDelaySeconds }, () => {
     if (chrome.runtime.lastError) {
-      statusElement.textContent = "Could not save exclusions.";
+      statusElement.textContent = "Could not save options.";
       return;
     }
     setCompanies(excludedCompanies);
-    statusElement.textContent = "Exclusions saved.";
+    statusElement.textContent = "Options saved.";
   });
 });
 
 resetButton.addEventListener("click", () => {
   setCompanies(DEFAULT_EXCLUDED_COMPANIES);
+  nextPageDelayInput.value = String(DEFAULT_NEXT_PAGE_DELAY_SECONDS);
   statusElement.textContent = "Defaults restored. Save to apply them.";
 });

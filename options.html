@@ -3,17 +3,20 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Excluded companies - LinkedIn Job List</title>
+    <title>Options - LinkedIn Job List</title>
     <link rel="stylesheet" href="options.css">
   </head>
   <body>
     <main>
       <p class="eyebrow">LINKEDIN JOBS</p>
-      <h1>Excluded companies</h1>
-      <p class="intro">Hide jobs from companies you don't want to see. Enter one company name per line; matching ignores capitalization and surrounding whitespace.</p>
+      <h1>Options</h1>
+      <p class="intro">Manage excluded companies and the delay before loading the next page.</p>
       <form id="exclusions-form">
         <label for="excluded-companies">Company names</label>
         <textarea id="excluded-companies" rows="8" spellcheck="false"></textarea>
+        <label for="next-page-delay">Wait before each next page (seconds)</label>
+        <input id="next-page-delay" type="number" min="0" max="60" step="1" required>
+        <p class="field-help">Choose 0 to disable the delay. This setting does not affect “See more jobs.”</p>
         <div class="actions">
           <button type="submit">Save exclusions</button>
           <button id="reset" class="secondary" type="button">Restore defaults</button>

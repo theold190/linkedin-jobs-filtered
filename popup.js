@@ -5,7 +5,24 @@ const sourceElement = document.querySelector("#source");
 const expandAllButton = document.querySelector("#expand-all");
 const collapseAllButton = document.querySelector("#collapse-all");
 const optionsButton = document.querySelector("#options");
+const loadMoreButton = document.querySelector("#load-more");
+const stopLoadingButton = document.querySelector("#stop-loading");
 const DEFAULT_EXCLUDED_COMPANIES = [];
+const DEFAULT_NEXT_PAGE_DELAY_SECONDS = 5;
+const MAX_NEXT_PAGE_DELAY_SECONDS = 60;
+let activeTabId;
+let excludedCompanyNames = [];
+let nextPageDelaySeconds = DEFAULT_NEXT_PAGE_DELAY_SECONDS;
+
+chrome.runtime.onMessage.addListener((message, sender) => {
+  if (
+    message?.type === "JOB_LOADING_PROGRESS" &&
+    sender.tab?.id === activeTabId
+  ) {
+    statusElement.textContent = message.status ||
+      `Loading more jobs... ${message.jobsFound} unique jobs found across ${message.batches} ${message.batches === 1 ? "batch" : "batches"}.`;
+  }
+});
 
 const updateTreeViewState = () => {
   const groups = [...companiesElement.querySelectorAll("details")];
@@ -28,6 +45,64 @@ const setTreeExpanded = (expanded) => {
 expandAllButton.addEventListener("click", () => setTreeExpanded(true));
 collapseAllButton.addEventListener("click", () => setTreeExpanded(false));
 optionsButton.addEventListener("click", () => chrome.runtime.openOptionsPage());
+
+const setLoadingState = (loading) => {
+  loadMoreButton.disabled = loading || !activeTabId;
+  stopLoadingButton.hidden = !loading;
+  stopLoadingButton.disabled = false;
+  stopLoadingButton.textContent = "Stop loading";
+  loadMoreButton.textContent = loading ? "Loading jobs..." : "Load more jobs";
+};
+
+loadMoreButton.addEventListener("click", () => {
+  if (!activeTabId) {
+    return;
+  }
+
+  setLoadingState(true);
+  statusElement.textContent = "Loading more jobs from LinkedIn...";
+  chrome.tabs.sendMessage(activeTabId, {
+    type: "LOAD_MORE_JOBS",
+    nextPageDelaySeconds
+  }, (response) => {
+    if (chrome.runtime.lastError || !response) {
+      setLoadingState(false);
+      statusElement.textContent = "Could not load more jobs. Reload the LinkedIn page and try again.";
+      return;
+    }
+    if (response.error) {
+      setLoadingState(false);
+      statusElement.textContent = response.error;
+      return;
+    }
+
+    showJobs(response.jobs, excludedCompanyNames);
+    setLoadingState(false);
+    if (response.reason === "stopped") {
+      statusElement.textContent = `Stopped after loading ${response.jobsAdded} additional ${response.jobsAdded === 1 ? "job" : "jobs"}.`;
+    } else if (response.reason === "limit") {
+      statusElement.textContent = `Stopped at the 20-batch safety limit. Loaded ${response.jobsAdded} additional ${response.jobsAdded === 1 ? "job" : "jobs"}.`;
+    } else if (response.reason === "no-progress") {
+      statusElement.textContent = "LinkedIn did not show any additional jobs after the load request.";
+    } else if (response.reason === "no-control") {
+      statusElement.textContent = "No more jobs found. LinkedIn's load-more control was not available.";
+    } else {
+      statusElement.textContent = `Loaded ${response.jobsAdded} additional ${response.jobsAdded === 1 ? "job" : "jobs"} in ${response.batches} ${response.batches === 1 ? "batch" : "batches"}.`;
+    }
+  });
+});
+
+stopLoadingButton.addEventListener("click", () => {
+  if (!activeTabId) {
+    return;
+  }
+
+  stopLoadingButton.disabled = true;
+  stopLoadingButton.textContent = "Stopping...";
+  chrome.tabs.sendMessage(activeTabId, { type: "STOP_LOADING_JOBS" }, () => {
+    void chrome.runtime.lastError;
+  });
+});
 
 const showJobs = (jobs, excludedCompanyNames) => {
   const companies = new Map();
@@ -133,25 +208,40 @@ const isSupportedPage = (url) => {
   }
 };
 
-chrome.storage.sync.get({ excludedCompanies: DEFAULT_EXCLUDED_COMPANIES }, (settings) => {
+chrome.storage.sync.get({
+  excludedCompanies: DEFAULT_EXCLUDED_COMPANIES,
+  nextPageDelaySeconds: DEFAULT_NEXT_PAGE_DELAY_SECONDS
+}, (settings) => {
   if (chrome.runtime.lastError) {
     statusElement.textContent = "Could not load excluded companies.";
     return;
   }
+  excludedCompanyNames = settings.excludedCompanies;
+  const storedDelay = Number(settings.nextPageDelaySeconds);
+  nextPageDelaySeconds = Number.isInteger(storedDelay) &&
+    storedDelay >= 0 &&
+    storedDelay <= MAX_NEXT_PAGE_DELAY_SECONDS
+    ? storedDelay
+    : DEFAULT_NEXT_PAGE_DELAY_SECONDS;
 
   chrome.tabs.query({ active: true, currentWindow: true }, ([tab]) => {
     if (!tab?.id || !isSupportedPage(tab.url)) {
       statusElement.textContent = "Open a LinkedIn Jobs page to see its listings.";
       return;
     }
+    activeTabId = tab.id;
 
     chrome.tabs.sendMessage(tab.id, { type: "GET_JOBS" }, (response) => {
       if (chrome.runtime.lastError || !response) {
         statusElement.textContent = "Allow this extension on the page, then reload it.";
+        activeTabId = undefined;
         return;
       }
 
-      showJobs(response.jobs, settings.excludedCompanies);
+      showJobs(response.jobs, excludedCompanyNames);
+      const isLinkedInJobsPage = new URL(tab.url).hostname.endsWith("linkedin.com") &&
+        new URL(tab.url).pathname.startsWith("/jobs/");
+      loadMoreButton.disabled = !isLinkedInJobsPage;
     });
   });
 });

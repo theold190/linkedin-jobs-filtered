@@ -67,6 +67,32 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
+textarea + label {
+  margin-top: 20px;
+}
+
+input[type="number"] {
+  width: 120px;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid #c8d4cb;
+  border-radius: 2px;
+  color: #17241f;
+  font: inherit;
+}
+
+input[type="number"]:focus-visible {
+  outline: 2px solid #28714d;
+  outline-offset: 2px;
+}
+
+.field-help {
+  margin: 8px 0 0;
+  color: #52615a;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;

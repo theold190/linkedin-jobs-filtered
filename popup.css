@@ -79,6 +79,41 @@ h1 {
   line-height: 1.45;
 }
 
+.pagination-controls {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.pagination-button {
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid #275b42;
+  border-radius: 2px;
+  background: #275b42;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.pagination-button.secondary {
+  border-color: #c8d4cb;
+  background: #fff;
+  color: #275b42;
+}
+
+.pagination-button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.pagination-button:focus-visible {
+  outline: 2px solid #28714d;
+  outline-offset: 2px;
+}
+
 .tree-view {
   display: flex;
   gap: 1px;
