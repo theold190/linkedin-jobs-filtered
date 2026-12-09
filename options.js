@@ -1,9 +1,11 @@
 const DEFAULT_EXCLUDED_COMPANIES = [];
 const DEFAULT_NEXT_PAGE_DELAY_SECONDS = 5;
+const DEFAULT_GROUP_BY = "company";
 const MAX_NEXT_PAGE_DELAY_SECONDS = 60;
 const form = document.querySelector("#exclusions-form");
 const companiesInput = document.querySelector("#excluded-companies");
 const nextPageDelayInput = document.querySelector("#next-page-delay");
+const defaultGroupByInput = document.querySelector("#default-group-by");
 const statusElement = document.querySelector("#status");
 const resetButton = document.querySelector("#reset");
 
@@ -29,7 +31,8 @@ const readCompanies = () => {
 
 chrome.storage.sync.get({
   excludedCompanies: DEFAULT_EXCLUDED_COMPANIES,
-  nextPageDelaySeconds: DEFAULT_NEXT_PAGE_DELAY_SECONDS
+  nextPageDelaySeconds: DEFAULT_NEXT_PAGE_DELAY_SECONDS,
+  defaultGroupBy: DEFAULT_GROUP_BY
 }, (settings) => {
   if (chrome.runtime.lastError) {
     statusElement.textContent = "Could not load saved options.";
@@ -43,6 +46,7 @@ chrome.storage.sync.get({
     ? storedDelay
     : DEFAULT_NEXT_PAGE_DELAY_SECONDS;
   nextPageDelayInput.value = String(delaySeconds);
+  defaultGroupByInput.value = settings.defaultGroupBy === "location" ? "location" : DEFAULT_GROUP_BY;
 });
 
 form.addEventListener("submit", (event) => {
@@ -60,8 +64,15 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
+  const defaultGroupBy = defaultGroupByInput.value;
+  if (defaultGroupBy !== "company" && defaultGroupBy !== "location") {
+    statusElement.textContent = "Choose Company or Location as the default grouping.";
+    defaultGroupByInput.focus();
+    return;
+  }
+
   const excludedCompanies = readCompanies();
-  chrome.storage.sync.set({ excludedCompanies, nextPageDelaySeconds }, () => {
+  chrome.storage.sync.set({ excludedCompanies, nextPageDelaySeconds, defaultGroupBy }, () => {
     if (chrome.runtime.lastError) {
       statusElement.textContent = "Could not save options.";
       return;
@@ -74,5 +85,6 @@ form.addEventListener("submit", (event) => {
 resetButton.addEventListener("click", () => {
   setCompanies(DEFAULT_EXCLUDED_COMPANIES);
   nextPageDelayInput.value = String(DEFAULT_NEXT_PAGE_DELAY_SECONDS);
+  defaultGroupByInput.value = DEFAULT_GROUP_BY;
   statusElement.textContent = "Defaults restored. Save to apply them.";
 });

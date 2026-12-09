@@ -114,6 +114,32 @@ h1 {
   outline-offset: 2px;
 }
 
+.group-by {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 8px;
+  color: #52615a;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.group-by select {
+  min-width: 130px;
+  padding: 5px 7px;
+  border: 1px solid #c8d4cb;
+  border-radius: 2px;
+  background: #fff;
+  color: #17241f;
+  font: inherit;
+}
+
+.group-by select:focus-visible {
+  outline: 2px solid #28714d;
+  outline-offset: 2px;
+}
+
 .tree-view {
   display: flex;
   gap: 1px;
@@ -144,7 +170,7 @@ h1 {
   outline-offset: -2px;
 }
 
-.companies {
+.groups {
   display: grid;
   gap: 2px;
   max-height: 420px;
@@ -154,12 +180,12 @@ h1 {
   list-style: none;
 }
 
-.company-node {
+.group-node {
   min-width: 0;
   border-bottom: 1px solid #dfe5df;
 }
 
-.company-entry {
+.group-entry {
   display: flex;
   min-height: 40px;
   align-items: center;
@@ -174,11 +200,11 @@ h1 {
   list-style: none;
 }
 
-.company-entry::-webkit-details-marker {
+.group-entry::-webkit-details-marker {
   display: none;
 }
 
-.company-entry::before {
+.group-entry::before {
   width: 14px;
   flex: 0 0 14px;
   color: #527564;
@@ -188,17 +214,17 @@ h1 {
   text-align: center;
 }
 
-.company-group[open] > .company-entry::before {
+.job-group[open] > .group-entry::before {
   content: "-";
 }
 
-.company-name {
+.group-name {
   min-width: 0;
   flex: 1;
   overflow-wrap: anywhere;
 }
 
-.company-identity {
+.group-identity {
   display: flex;
   min-width: 0;
   flex: 1;
@@ -206,7 +232,7 @@ h1 {
   gap: 9px;
 }
 
-.company-logo-slot {
+.group-logo-slot {
   display: grid;
   width: 30px;
   height: 30px;
@@ -214,7 +240,7 @@ h1 {
   place-items: center;
 }
 
-.company-logo {
+.group-logo {
   display: block;
   width: 30px;
   height: 30px;
@@ -224,14 +250,14 @@ h1 {
   object-fit: contain;
 }
 
-.company-entry:hover .company-name,
-.company-entry:focus-visible .company-name {
+.group-entry:hover .group-name,
+.group-entry:focus-visible .group-name {
   color: #28714d;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
-.company-job-list {
+.group-job-list {
   display: grid;
   gap: 2px;
   margin: 0 0 10px 26px;
@@ -241,7 +267,7 @@ h1 {
   list-style: none;
 }
 
-.company-job-list a {
+.group-job-list a {
   display: block;
   padding: 5px 0;
   color: #17241f;
@@ -251,14 +277,14 @@ h1 {
   text-decoration: none;
 }
 
-.company-job-list a:hover,
-.company-job-list a:focus-visible {
+.group-job-list a:hover,
+.group-job-list a:focus-visible {
   color: #28714d;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
-.company-job-count {
+.group-job-count {
   display: grid;
   width: 24px;
   height: 24px;
@@ -268,6 +294,35 @@ h1 {
   background: #dce8df;
   color: #275b42;
   font-size: 11px;
+  font-weight: 700;
+}
+
+.job-details {
+  display: grid;
+  gap: 2px;
+}
+
+.job-metadata {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  color: #68766e;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.job-company,
+.job-location {
+  overflow-wrap: anywhere;
+}
+
+.remote-badge {
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: #dce8df;
+  color: #275b42;
+  font-size: 9px;
   font-weight: 700;
 }
 

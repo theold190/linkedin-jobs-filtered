@@ -19,6 +19,18 @@
       const title = cleanText(titleText?.innerText || titleText?.textContent || paragraphs[0]?.text)
         .replace(/\s+\(Verified job\)$/i, "");
       const company = paragraphs[1]?.text || "Company not found";
+      const metadata = paragraphs.slice(2).map(({ text }) => text);
+      const remote = metadata.some((text) => /\bremote\b/i.test(text));
+      const location = metadata
+        .flatMap((text) => text.split(/\s*[·•]\s*|\s+[–—-]\s+/))
+        .map((part) => cleanText(
+          part
+            .replace(/\s*\((?:remote|hybrid|on[ -]?site)\)\s*/ig, " ")
+            .replace(/\b(?:remote|hybrid|on[ -]?site)\b/ig, "")
+            .replace(/^\s*(?:in|from)\s+/i, "")
+            .replace(/^[, ]+|[, ]+$/g, "")
+        ))
+        .find((part) => part && !/^(?:promoted|easy apply|actively reviewing applicants|\d+\s+(?:minute|hour|day|week|month|year)s?\s+ago|\d+\+?\s+applicants?)$/i.test(part)) || "";
       const companyLogo = card.querySelector("img");
 
       if (!jobId || !title || seen.has(jobId)) {
@@ -29,6 +41,8 @@
       jobs.push({
         title,
         company,
+        location,
+        remote,
         companyLogo: companyLogo?.currentSrc || companyLogo?.src || "",
         url: `https://www.linkedin.com/jobs/view/${jobId}/`
       });
@@ -45,7 +59,13 @@
         }
 
         seen.add(jobId);
-        jobs.push({ title, company: "Company not found", url: url.href });
+        jobs.push({
+          title,
+          company: "Company not found",
+          location: "",
+          remote: false,
+          url: url.href
+        });
       }
     }
 

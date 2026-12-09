@@ -16,18 +16,25 @@
           </div>
           <h1>Saved from this page</h1>
         </div>
-        <span id="count" class="count" aria-label="Number of companies">0</span>
+        <span id="count" class="count" aria-label="Number of groups">0</span>
       </header>
       <p id="status" class="status" role="status">Reading the current tab...</p>
       <div class="pagination-controls">
         <button id="load-more" class="pagination-button" type="button" disabled>Load more jobs</button>
         <button id="stop-loading" class="pagination-button secondary" type="button" hidden>Stop loading</button>
       </div>
+      <div class="group-by">
+        <label for="group-by">Group by</label>
+        <select id="group-by">
+          <option value="company">Company</option>
+          <option value="location">Location</option>
+        </select>
+      </div>
       <div class="tree-view" role="group" aria-label="Tree display">
         <button id="expand-all" class="tree-view-button" type="button" aria-pressed="false">All jobs</button>
-        <button id="collapse-all" class="tree-view-button" type="button" aria-pressed="true">Companies only</button>
+        <button id="collapse-all" class="tree-view-button" type="button" aria-pressed="true">Groups only</button>
       </div>
-      <ul id="companies" class="companies" aria-label="Companies and their jobs"></ul>
+      <ul id="groups" class="groups" aria-label="Grouped jobs"></ul>
       <footer id="source" class="source"></footer>
       <button id="options" class="options-button" type="button">Extension options</button>
     </main>
